@@ -1,0 +1,7 @@
+{
+  "name": "Ring of Star",
+  "description": ":)",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
