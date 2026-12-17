@@ -1,0 +1,25 @@
+{
+  "name": "vinyl-orbit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "build:aliyun": "VITE_VINYL_API_BASE=/api vite build",
+    "preview": "vite preview",
+    "start:aliyun": "node server/aliyun-server.mjs",
+    "deploy:check": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}
