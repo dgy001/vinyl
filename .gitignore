@@ -27,3 +27,10 @@ dist-ssr
 *.sw?
 .vercel
 .env*.local
+
+.env.*
+!.env.example
+!.env.sample
+/server/data/
+/recordings/
+/uploads/

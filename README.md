@@ -1,21 +1,24 @@
-# 💿 Vinyl Orbit (`声音唱片`)
+# Vinyl Orbit · 声音唱片
 
-> **Turn two iPads into a mini vinyl pressing studio for kids: record a voice or melody, paint the record sleeve, and AirDrop a custom digital record.**
->
-> *把两台 iPad 变成亲子/儿童声音唱片工坊：第一台录音涂鸦，第二台挑选黑胶样式并隔空投送带走。*
+Record a short sound and draw a label for a spinning record. The recording and pressing views can be explored on one machine. A two-iPad event also needs a shared storage service.
 
----
+## Preview locally
 
-### ✨ Two-iPad Event Workflow
+Use Node.js 24. Start the Vite development server from the repository root.
 
-* **`/recorder` (iPad #1 — Recording & Artwork Studio):** Children record their voice, song, or sound effect while finger-painting directly onto the spinning vinyl label.
-* **`/vinyl` (iPad #2 — Pressing & Delivery Desk):** Choose vinyl styles, preview the spinning record with synced audio playback, and download or AirDrop the finished keepsake.
-
----
-
-### 🚀 Quick Start
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
+
+Open the local URL printed by Vite. Use `/recorder` for audio and artwork, then `/vinyl` for the pressing view. A browser requires a secure context for microphone access. Localhost works during development.
+
+## 双设备活动
+
+1. 先在本机用合成音频走通录音、绘制和导出。
+2. 参考[部署说明](DEPLOY_ALIYUN.md)与[配置示例](.env.example)连接共享存储，再用两台设备分别打开录音端与制作端。两个独立浏览器的本地存储无法自动同步。
+3. 使用 HTTPS，活动前验证录音、跨设备读取、下载和删除流程。采集或分享可识别的声音前先取得授权。
+
+Variables prefixed with `VITE_` are included in the browser bundle. Keep privileged storage tokens in the backend environment.
+
+Run `npm run deploy:check` for TypeScript and the production build. This check does not publish anything or test AirDrop.
